@@ -1,0 +1,140 @@
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+}
+
+@layer base {
+  :root {
+    --background: 35 30% 96%;
+    --foreground: 25 40% 20%;
+
+    --card: 35 30% 99%;
+    --card-foreground: 25 40% 20%;
+
+    --popover: 35 30% 99%;
+    --popover-foreground: 25 40% 20%;
+
+    --primary: 25 60% 40%; /* Warm Brown */
+    --primary-foreground: 35 20% 98%;
+
+    --secondary: 35 20% 92%;
+    --secondary-foreground: 25 30% 30%;
+
+    --muted: 35 20% 92%;
+    --muted-foreground: 25 20% 40%;
+
+    --accent: 35 70% 60%; /* Tan/Gold */
+    --accent-foreground: 25 40% 15%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 35 20% 88%;
+    --input: 35 20% 90%;
+    --ring: 35 70% 60%;
+    
+    --radius: 0.5rem;
+
+    --chart-1: 30 70% 55%;
+    --chart-2: 25 70% 55%;
+    --chart-3: 20 70% 55%;
+    --chart-4: 35 80% 65%;
+    --chart-5: 40 80% 65%;
+
+    --sidebar-background: 35 30% 94%;
+    --sidebar-foreground: 25 40% 20%;
+    --sidebar-primary: 25 60% 40%;
+    --sidebar-primary-foreground: 35 20% 98%;
+    --sidebar-accent: 35 20% 88%;
+    --sidebar-accent-foreground: 25 40% 20%;
+    --sidebar-border: 35 20% 85%;
+    --sidebar-ring: 35 70% 60%;
+  }
+
+  .dark {
+    --background: 25 20% 12%;
+    --foreground: 35 20% 92%;
+
+    --card: 25 20% 16%;
+    --card-foreground: 35 20% 92%;
+
+    --popover: 25 20% 12%;
+    --popover-foreground: 35 20% 92%;
+
+    --primary: 30 65% 65%; /* Lighter Warm Brown */
+    --primary-foreground: 25 20% 10%;
+
+    --secondary: 25 15% 25%;
+    --secondary-foreground: 35 20% 95%;
+
+    --muted: 25 15% 25%;
+    --muted-foreground: 35 10% 65%;
+
+    --accent: 40 80% 65%; /* Brighter Gold */
+    --accent-foreground: 25 20% 10%;
+
+    --destructive: 0 62.8% 40.6%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 25 15% 27%;
+    --input: 25 15% 25%;
+    --ring: 40 80% 65%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Print styles */
+@media print {
+  body {
+    background-color: white;
+    font-family: 'Courier New', Courier, monospace;
+  }
+  .print-only {
+    display: block !important;
+  }
+  .print-hidden, .print\:hidden {
+    display: none !important;
+  }
+  /* Ensure the invoice takes up the page */
+  main {
+    padding: 0;
+    margin: 0;
+  }
+  @page {
+    size: A5;
+    margin: 10mm;
+  }
+}
+
+/* Animation for the invoice */
+@layer utilities {
+    @keyframes print-out {
+        from {
+            transform: translateY(100%);
+            opacity: 0;
+            max-height: 0;
+        }
+        to {
+            transform: translateY(0);
+            opacity: 1;
+            max-height: 1000px; /* Large enough to not clip content */
+        }
+    }
+
+    .animate-print-out {
+        animation: print-out 0.8s ease-out forwards;
+        overflow: hidden;
+    }
+}
